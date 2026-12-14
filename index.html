@@ -1,1 +1,458 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Abdirauf | Personal Portfolio</title>
+
+  <meta name="description"
+    content="Abdirauf's personal portfolio in IT and Cybersecurity.">
+
+  <style>
+    /* GENERAL SETTINGS */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #ffffff;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    /* NAVIGATION */
+    header {
+      background: #111c31;
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #263449;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: bold;
+      color: #38bdf8;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #38bdf8;
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 27px;
+      cursor: pointer;
+    }
+
+    /* HOME SECTION */
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 70px 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 58px);
+      margin-bottom: 15px;
+    }
+
+    .hero h1 span {
+      color: #38bdf8;
+    }
+
+    .hero h2 {
+      color: #94a3b8;
+      font-size: 23px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 30px;
+      color: #cbd5e1;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #0284c7;
+      padding: 13px 25px;
+      border-radius: 8px;
+      color: white;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #0369a1;
+      transform: translateY(-3px);
+    }
+
+    /* GENERAL SECTIONS */
+    section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 32px;
+      margin-bottom: 35px;
+      color: #38bdf8;
+    }
+
+    .about-text {
+      max-width: 750px;
+      margin: auto;
+      text-align: center;
+      color: #cbd5e1;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(
+        auto-fit, minmax(200px, 1fr)
+      );
+      gap: 20px;
+    }
+
+    .skill-card {
+      background: #1e293b;
+      padding: 25px;
+      text-align: center;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      transition: 0.3s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+      border-color: #38bdf8;
+    }
+
+    .skill-card h3 {
+      color: #38bdf8;
+      margin-bottom: 10px;
+    }
+
+    .skill-card p {
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(
+        auto-fit, minmax(250px, 1fr)
+      );
+      gap: 20px;
+    }
+
+    .project-card {
+      background: #1e293b;
+      padding: 25px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+    }
+
+    .project-card h3 {
+      color: #38bdf8;
+      margin-bottom: 12px;
+    }
+
+    .project-card p {
+      color: #cbd5e1;
+    }
+
+    /* CONTACT */
+    .contact {
+      text-align: center;
+    }
+
+    .contact p {
+      color: #cbd5e1;
+      margin-bottom: 25px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #111c31;
+      text-align: center;
+      padding: 25px;
+      color: #94a3b8;
+    }
+
+    /* MOBILE DESIGN */
+    @media (max-width: 700px) {
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #111c31;
+        flex-direction: column;
+        text-align: center;
+        padding: 25px;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .hero {
+        min-height: 75vh;
+      }
+
+      .hero h2 {
+        font-size: 19px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <header>
+    <div class="container navbar">
+
+      <a href="#home" class="logo">Abdirauf.</a>
+
+      <button class="menu-btn"
+        id="menuBtn"
+        aria-label="Toggle menu"
+        aria-expanded="false">
+        ☰
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+    </div>
+  </header>
+
+  <!-- HOME -->
+  <section class="hero" id="home">
+    <div class="container">
+
+      <h1>Hello, I'm <span>Abdirauf</span></h1>
+
+      <h2>IT & Cybersecurity Enthusiast</h2>
+
+      <p>
+        Welcome to my personal portfolio.
+        I am passionate about technology,
+        programming, networking and cybersecurity.
+        I enjoy learning new skills and building
+        practical projects.
+      </p>
+
+      <a href="#about" class="btn">
+        Discover More
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+
+      <h2 class="section-title">About Me</h2>
+
+      <p class="about-text">
+        My name is Abdirauf.
+        I have an interest in Information Technology
+        and Cybersecurity.
+
+        I am developing my knowledge in programming,
+        computer networking and security.
+
+        My goal is to become a skilled IT professional
+        and continue growing in the technology industry.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+
+      <h2 class="section-title">
+        My Skills & Interests
+      </h2>
+
+      <div class="skills-grid">
+
+        <div class="skill-card">
+          <h3>IT Support</h3>
+          <p>Computer systems and troubleshooting.</p>
+        </div>
+
+        <div class="skill-card">
+          <h3>Python</h3>
+          <p>Learning programming and automation.</p>
+        </div>
+
+        <div class="skill-card">
+          <h3>Networking</h3>
+          <p>Computer networks and infrastructure.</p>
+        </div>
+
+        <div class="skill-card">
+          <h3>Cybersecurity</h3>
+          <p>Learning information security and defence.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+
+      <h2 class="section-title">My Projects</h2>
+
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <h3>Personal Website</h3>
+          <p>
+            My first portfolio website built
+            using HTML, CSS and JavaScript.
+          </p>
+        </div>
+
+        <div class="project-card">
+          <h3>Python Projects</h3>
+          <p>
+            Future programming and automation projects.
+          </p>
+        </div>
+
+        <div class="project-card">
+          <h3>Cybersecurity Projects</h3>
+          <p>
+            Future security learning and practice projects.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container contact">
+
+      <h2 class="section-title">Contact Me</h2>
+
+      <p>
+        Thank you for visiting my website.
+        You can find my work on GitHub.
+      </p>
+
+      <a
+        href="https://github.com/LastSamuria-bot"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn">
+        Visit My GitHub
+      </a>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>
+      © <span id="year"></span> Abdirauf.
+      Built with HTML, CSS & JavaScript.
+    </p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", function() {
+      navLinks.classList.toggle("active");
+
+      const isOpen = navLinks.classList.contains("active");
+      menuBtn.setAttribute("aria-expanded", isOpen);
+      menuBtn.textContent = isOpen ? "✕" : "☰";
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", function() {
+        navLinks.classList.remove("active");
+        menuBtn.textContent = "☰";
+        menuBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
+
